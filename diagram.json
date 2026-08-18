@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "author": "HILDER JOEL VELARDE CHIMBOR",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 67.2, "left": 72.04, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -329.6,
+      "left": 72.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 433.6,
+      "left": 224.6,
+      "rotate": 180,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 315.6,
+      "left": 323.4,
+      "rotate": 180,
+      "attrs": { "color": "green", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 264,
+      "left": 325.85,
+      "rotate": 90,
+      "attrs": { "value": "220000" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 108,
+      "left": -171,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 321.6,
+      "left": 220.25,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    
+    { "type": "board-mfrc522", "id": "rfid2", "top": -319.45, "left": 665.84, "attrs": {} },
+    { "type": "board-mfrc522", "id": "rfid3", "top": -137.05, "left": 665.84, "attrs": {} },
+    { "type": "board-mfrc522", "id": "rfid4", "top": 54.95, "left": 665.84, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": -268.8,
+      "left": 912,
+      "attrs": { "text": "entrada" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": -96,
+      "left": 912,
+      "attrs": { "text": "pasillo/almacen" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": 124.8,
+      "left": 921.6,
+      "attrs": { "text": "salida" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-9.6", "v345.6", "h105.6" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-105.6", "v374.5", "v182.4" ] ],
+    [ "lcd1:SDA", "esp:21", "purple", [ "h-38.4", "v182.6", "h230.4", "h-48", "v240" ] ],
+    [ "esp:22", "lcd1:SCL", "green", [ "h19.2", "v-86.4", "h-153.6", "h-38.4", "v-297.9" ] ],
+    [ "r1:2", "led2:A", "green", [ "v0" ] ],
+    [ "esp:GND.2", "led2:C", "black", [ "h144", "v227.6" ] ],
+    [ "r2:2", "led1:A", "green", [ "v0" ] ],
+    [ "led1:C", "esp:GND.3", "black", [ "v-33.2", "h-28.4", "v-254.8" ] ],
+    [ "esp:GND.1", "bz1:1", "black", [ "h-67.05", "h-153.6" ] ],
+    [ "esp:5", "rfid2:SDA", "green", [ "h259.2", "v-460.8" ] ],
+    [ "rfid2:SCK", "esp:18", "yellow", [ "h-48", "v-163.2" ] ],
+    [ "rfid2:MOSI", "esp:23", "blue", [ "h-172.8", "v182.4" ] ],
+    [ "esp:19", "rfid2:MISO", "cyan", [ "h403.2", "v-230.4" ] ],
+    [ "rfid2:RST", "esp:27", "magenta", [ "h-76.8", "v105.6", "h-547.2", "v307.2" ] ],
+    [ "esp:3V3", "rfid2:3.3V", "red", [ "v-38.4", "h480.15", "v-28.8", "v-86.4" ] ],
+    [ "rfid2:GND", "esp:GND.2", "black", [ "h-134.4", "v86.4", "h0" ] ],
+    [ "esp:2", "r1:1", "green", [ "h0" ] ],
+    [ "esp:4", "r2:1", "green", [ "h0" ] ],
+    [ "esp:15", "bz1:2", "green", [ "v48", "h-240", "v-96" ] ],
+    [ "rfid3:SCK", "esp:18", "yellow", [ "h-48", "v259.2" ] ],
+    [ "rfid4:SCK", "esp:18", "yellow", [ "h-48", "v67.2" ] ],
+    [ "rfid3:MOSI", "esp:23", "blue", [ "h-67.2", "h-105.6", "v182.4" ] ],
+    [ "rfid4:MOSI", "esp:23", "blue", [ "h-172.8", "v-9.6" ] ],
+    [ "rfid4:MISO", "esp:19", "cyan", [ "h-96", "v38.4" ] ],
+    [ "rfid3:MISO", "esp:19", "cyan", [ "h-96", "v230.4" ] ],
+    [ "esp:16", "rfid3:SDA", "green", [ "h115.2", "v0", "h48", "v-9.6", "h259.2", "v-192" ] ],
+    [ "rfid3:RST", "esp:26", "green", [ "h-288", "v76.8", "h-355.2", "v144" ] ],
+    [ "esp:17", "rfid4:SDA", "green", [ "h288", "v-57.6" ] ],
+    [ "rfid4:RST", "esp:25", "green", [ "h-172.8", "v-115.2", "h-441.6", "v134.4" ] ],
+    [ "rfid3:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "rfid4:GND", "esp:GND.2", "black", [ "h-355.2", "v-48" ] ],
+    [ "rfid3:3.3V", "esp:3V3", "green", [ "h0" ] ],
+    [ "rfid4:3.3V", "esp:3V3", "green", [ "h-393.6", "v-192", "h-201.6" ] ]
+  ],
+  "dependencies": {}
+}
