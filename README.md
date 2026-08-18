@@ -18,3 +18,4 @@ Sistema embebido de control de accesos y monitoreo logístico en tiempo real uti
 **Hilder Joel Velarde Chimbor**  
 Estudiante de Ingeniería de Sistemas (9.º Ciclo) - Universidad César Vallejo  
 LinkedIn: https://www.linkedin.com/in/hilder-joel-velarde-chimbor-130189276
+Dashboard Web: github.com/hjvelardev/sistema-iot-dashboard-web
